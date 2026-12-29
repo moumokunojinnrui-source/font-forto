@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://moumokunojinnrui-source.github.io/font-forto/sitemap.xml
