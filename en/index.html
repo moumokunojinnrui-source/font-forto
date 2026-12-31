@@ -126,4 +126,20 @@ note.textContent=miss?('This letter is not in the sample ('+miss+'). We show it 
 input.addEventListener('input',upd);
 document.querySelectorAll('[data-font]').forEach(function(b){b.addEventListener('click',function(){font=b.dataset.font;set=SETS[b.dataset.set];upd();});});
 upd();
-</script></body></html>
+</script><script>
+(function(){var ID='G-8KYN17SKLE';
+function load(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;
+gtag('js',new Date());gtag('config',ID);}
+var c=localStorage.getItem('ff-consent');
+if(c==='yes'){load();return;}
+if(c==='no')return;
+var bar=document.createElement('div');
+bar.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;background:#fff9ec;border:2px solid #e3d5b8;border-radius:14px;padding:16px;z-index:100;font-size:16px';
+bar.innerHTML='We use Google Analytics to understand visits. Words you type in the demo are never sent. <button id="ff-yes" style="background:#a0522d;color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">OK</button> <button id="ff-no" style="background:#fff;border:2px solid #e3d5b8;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">No thanks</button>';
+document.body.appendChild(bar);
+document.getElementById('ff-yes').onclick=function(){localStorage.setItem('ff-consent','yes');bar.remove();load();};
+document.getElementById('ff-no').onclick=function(){localStorage.setItem('ff-consent','no');bar.remove();};
+})();
+</script>
+</body></html>
