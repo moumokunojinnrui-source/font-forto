@@ -1,9 +1,31 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy</title><meta name="description" content="About analytics, cookies, and demo input handling.">
-<link rel="canonical" href="https://moumokunojinnrui-source.github.io/font-forto/en/privacy/"><link rel="alternate" hreflang="en" href="https://moumokunojinnrui-source.github.io/font-forto/en/privacy/"><link rel="alternate" hreflang="ja" href="https://moumokunojinnrui-source.github.io/font-forto/ja/privacy/"><link rel="alternate" hreflang="x-default" href="https://moumokunojinnrui-source.github.io/font-forto/ja/">
+<link rel="canonical" href="https://moumokunojinnrui-source.github.io/font-forto/en/privacy/"><link rel="alternate" hreflang="en" href="https://moumokunojinnrui-source.github.io/font-forto/en/privacy/"><link rel="alternate" hreflang="ja" href="https://moumokunojinnrui-source.github.io/font-forto/ja/privacy/"><link rel="alternate" hreflang="x-default" href="https://moumokunojinnrui-source.github.io/font-forto/en/">
 <meta property="og:type" content="website"><meta property="og:title" content="Privacy"><meta property="og:description" content="About analytics, cookies, and demo input handling."><meta property="og:url" content="https://moumokunojinnrui-source.github.io/font-forto/en/privacy/"><meta property="og:image" content="https://moumokunojinnrui-source.github.io/font-forto/assets/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/style.css"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "fontForto", "url": "https://moumokunojinnrui-source.github.io/font-forto/en/privacy/", "inLanguage": "en"}, {"@context": "https://schema.org", "@type": "Service", "name": "Privacy", "description": "About analytics, cookies, and demo input handling.", "url": "https://moumokunojinnrui-source.github.io/font-forto/en/privacy/", "inLanguage": "en", "serviceType": "Handwriting font creation from family letters"}]</script></head>
-<body><a class="skip" href="#main">本文へ</a><header><div class="wrap"><nav aria-label="main"><a class="brand" href="../../en/">fontForto</a><div class="links"><a href="../../en/">Home</a><a href="../../en/memorial/">Memorial</a><a href="../../en/recipe-card/">Recipe cards</a><a href="../../en/graduation/">Graduation</a><a href="../../en/philippines/">Philippines</a><a href="../../ja/privacy/">日本語</a></div></nav></div></header>
+<body><canvas id="bg3d" aria-hidden="true"></canvas><a class="skip" href="#main">本文へ</a><header><div class="wrap"><nav aria-label="main"><a class="brand" href="../../en/">fontForto</a><div class="burger-wrap"><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="menu" id="menu" hidden><a href="../../en/">Home</a><a href="../../en/memorial/">Memorial</a><a href="../../en/recipe-card/">Recipe cards</a><a href="../../en/graduation/">Graduation</a><a href="../../en/philippines/">Philippines</a><a href="../../ja/privacy/">日本語</a></nav></div></nav></div></header>
 <main id="main" class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="../../en/">Home</a> › Privacy</nav><section class="hero"><span class="chip">Family handwriting, made typeable</span><h1>Privacy</h1><p class="lead">This wording will be finalized before launch.</p><section><h2>Analytics</h2><p>We use Google Analytics (GA4) with cookies to count page views, button clicks, and how often the sample demo is used.</p></section><section><h2>What is never sent</h2><p>The words you type into the demo are never sent. We do not send information that identifies you.</p></section><section><h2>Consent</h2><p>Analytics loads only if you agree in the consent banner. The site works fully without it.</p></section></section></main>
 <footer><div class="wrap"><p>We do not make signatures, wills, or official-looking documents. Completed letters are disclosed.</p><p class="small">Name, pricing, and contact details will be finalized before launch. This is a preview. <a href="../../en/privacy/">Privacy</a> <a href="../../en/terms/">Terms (draft)</a></p></div></footer>
-<script src="../../assets/app.js" defer></script></body></html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
+(function(){var c=document.getElementById('bg3d');if(!c||!window.THREE)return;
+var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);cam.position.z=14;
+function tex(ch){var cv=document.createElement('canvas');cv.width=cv.height=128;var g=cv.getContext('2d');
+g.font='italic 92px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#a0522d';g.fillText(ch,64,68);
+return new THREE.CanvasTexture(cv);}
+var chars='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',items=[];
+for(var i=0;i<70;i++){var m=new THREE.SpriteMaterial({map:tex(chars[i%chars.length]),transparent:true,opacity:.14+Math.random()*.3,depthWrite:false});
+var sp=new THREE.Sprite(m);var sz=.7+Math.random()*1.6;sp.scale.set(sz,sz,1);
+sp.position.set((Math.random()-.5)*24,(Math.random()-.5)*14,-Math.random()*6);
+sp.userData={vy:.0015+Math.random()*.004,vx:(Math.random()-.5)*.002,ph:Math.random()*6.28};sc.add(sp);items.push(sp);}
+function rs(){r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}
+addEventListener('resize',rs);rs();
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0;
+(function loop(){requestAnimationFrame(loop);t+=.008;
+items.forEach(function(sp){if(!reduced){sp.position.y+=sp.userData.vy;sp.position.x+=sp.userData.vx+Math.sin(t+sp.userData.ph)*.0015;
+if(sp.position.y>8)sp.position.y=-8;if(sp.position.x>13)sp.position.x=-13;if(sp.position.x<-13)sp.position.x=13;}});
+r.render(sc,cam);})();})();
+var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+if(burger&&menu){burger.addEventListener('click',function(){var open=menu.hidden;menu.hidden=!open;burger.setAttribute('aria-expanded',open);});
+menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.hidden=true;burger.setAttribute('aria-expanded','false');});});}
+</script><script src="../../assets/app.js" defer></script></body></html>

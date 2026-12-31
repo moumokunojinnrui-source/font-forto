@@ -1,9 +1,9 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>同意・補完開示・納品条件（たたき台）</title><meta name="description" content="同意、字の3区分と補完開示、利用範囲、取り消し、素材データの扱いについてのたたき台。">
-<link rel="canonical" href="https://moumokunojinnrui-source.github.io/font-forto/ja/terms/"><link rel="alternate" hreflang="ja" href="https://moumokunojinnrui-source.github.io/font-forto/ja/terms/"><link rel="alternate" hreflang="en" href="https://moumokunojinnrui-source.github.io/font-forto/en/terms/"><link rel="alternate" hreflang="x-default" href="https://moumokunojinnrui-source.github.io/font-forto/ja/">
+<link rel="canonical" href="https://moumokunojinnrui-source.github.io/font-forto/ja/terms/"><link rel="alternate" hreflang="ja" href="https://moumokunojinnrui-source.github.io/font-forto/ja/terms/"><link rel="alternate" hreflang="en" href="https://moumokunojinnrui-source.github.io/font-forto/en/terms/"><link rel="alternate" hreflang="x-default" href="https://moumokunojinnrui-source.github.io/font-forto/en/">
 <meta property="og:type" content="website"><meta property="og:title" content="同意・補完開示・納品条件（たたき台）"><meta property="og:description" content="同意、字の3区分と補完開示、利用範囲、取り消し、素材データの扱いについてのたたき台。"><meta property="og:url" content="https://moumokunojinnrui-source.github.io/font-forto/ja/terms/"><meta property="og:image" content="https://moumokunojinnrui-source.github.io/font-forto/assets/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/style.css"><script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebSite", "name": "fontForto", "url": "https://moumokunojinnrui-source.github.io/font-forto/ja/terms/", "inLanguage": "ja"}, {"@context": "https://schema.org", "@type": "Service", "name": "同意・補完開示・納品条件（たたき台）", "description": "同意、字の3区分と補完開示、利用範囲、取り消し、素材データの扱いについてのたたき台。", "url": "https://moumokunojinnrui-source.github.io/font-forto/ja/terms/", "inLanguage": "ja", "serviceType": "Handwriting font creation from family letters"}]</script></head>
-<body><a class="skip" href="#main">本文へ</a><header><div class="wrap"><nav aria-label="main"><a class="brand" href="../../ja/">fontForto</a><div class="links"><a href="../../ja/">トップ</a><a href="../../ja/memorial/">大切な人の字</a><a href="../../ja/recipe-card/">レシピカード</a><a href="../../ja/graduation/">卒業・仲間</a><a href="../../en/terms/">English</a></div></nav></div></header>
+<body><canvas id="bg3d" aria-hidden="true"></canvas><a class="skip" href="#main">本文へ</a><header><div class="wrap"><nav aria-label="main"><a class="brand" href="../../ja/">fontForto</a><div class="burger-wrap"><button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button><nav class="menu" id="menu" hidden><a href="../../ja/">トップ</a><a href="../../ja/memorial/">大切な人の字</a><a href="../../ja/recipe-card/">レシピカード</a><a href="../../ja/graduation/">卒業・仲間</a><a href="../../en/terms/">English</a></nav></div></nav></div></header>
 <main id="main" class="wrap"><nav class="crumbs" aria-label="breadcrumb"><a href="../../ja/">トップ</a> › 条件</nav><section class="hero"><span class="chip">手紙・メモの字を、打てる字に</span><h1>同意・補完開示・納品条件</h1><p class="lead">以下は共通線のたたき台です。正式運用前に専門家確認を行い、最終決定は公開前に確定します。</p>
 <section><h2>同意について</h2><p>存命の書き手は本人の同意が必須です。故人の場合は、遺族としての立場で依頼できるか確認します。家族で意見が割れたら制作を止めます。</p></section>
 <section><h2>字の区分と補完開示</h2><p>字は実物／部品合成／推定補完の3区分で管理し、納品時に一覧で示します。補完字は「本人の手書き」そのものではありません。欠けた字は依頼者の選択に従い、黙って捏造しません。完成前に、収録字一覧と3区分が分かる見本を確認できます。</p></section>
@@ -12,4 +12,26 @@
 <section><h2>取り消しと費用</h2><p>制作開始前の取り消しは無料です。開始後は進み具合に応じた費用が発生する場合があります（事前に相談します）。価格・支払い方法は確定後に掲載します。</p></section>
 <section><h2>素材と制作データ</h2><p>素材画像は制作以外に使わず、納品後3か月以内に削除します。制作データは1年間保管後削除し、早期削除もできます。</p></section></section></main>
 <footer><div class="wrap"><p>署名・遺書・公的文書に見える物は扱いません。補った字は補完として明示します。</p><p class="small">屋号・価格・連絡先は公開前に確定します。現在はプレビューです。 <a href="../../ja/privacy/">プライバシー</a> <a href="../../ja/terms/">条件（たたき台）</a></p></div></footer>
-<script src="../../assets/app.js" defer></script></body></html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script>
+(function(){var c=document.getElementById('bg3d');if(!c||!window.THREE)return;
+var r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,100);cam.position.z=14;
+function tex(ch){var cv=document.createElement('canvas');cv.width=cv.height=128;var g=cv.getContext('2d');
+g.font='italic 92px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#a0522d';g.fillText(ch,64,68);
+return new THREE.CanvasTexture(cv);}
+var chars='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ',items=[];
+for(var i=0;i<70;i++){var m=new THREE.SpriteMaterial({map:tex(chars[i%chars.length]),transparent:true,opacity:.14+Math.random()*.3,depthWrite:false});
+var sp=new THREE.Sprite(m);var sz=.7+Math.random()*1.6;sp.scale.set(sz,sz,1);
+sp.position.set((Math.random()-.5)*24,(Math.random()-.5)*14,-Math.random()*6);
+sp.userData={vy:.0015+Math.random()*.004,vx:(Math.random()-.5)*.002,ph:Math.random()*6.28};sc.add(sp);items.push(sp);}
+function rs(){r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}
+addEventListener('resize',rs);rs();
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0;
+(function loop(){requestAnimationFrame(loop);t+=.008;
+items.forEach(function(sp){if(!reduced){sp.position.y+=sp.userData.vy;sp.position.x+=sp.userData.vx+Math.sin(t+sp.userData.ph)*.0015;
+if(sp.position.y>8)sp.position.y=-8;if(sp.position.x>13)sp.position.x=-13;if(sp.position.x<-13)sp.position.x=13;}});
+r.render(sc,cam);})();})();
+var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+if(burger&&menu){burger.addEventListener('click',function(){var open=menu.hidden;menu.hidden=!open;burger.setAttribute('aria-expanded',open);});
+menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.hidden=true;burger.setAttribute('aria-expanded','false');});});}
+</script><script src="../../assets/app.js" defer></script></body></html>
